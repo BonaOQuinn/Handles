@@ -4,3 +4,5 @@ pre_train_videos/
 *.mp4
 frames/
 runs/
+finetune_cells (1).ipynb
+test_set_instructions.pdf

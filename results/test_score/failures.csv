@@ -1,0 +1,6 @@
+image,video,gt_boxes,ft_pred_boxes,ft_fp,ft_fn,type,pretrained_fp,pretrained_fn,cause_from_looking
+IMG_39_f000536,IMG_39,1,0,0,1,FN,1,0,"ball cut off at left frame edge, held in hands (model missed it)"
+IMG_39_f000544,IMG_39,1,2,2,1,FP+FN,0,0,ball cut off at left frame edge; model split it into two small boxes
+IMG_44_f000160,IMG_44,0,1,1,0,FP,1,0,labeled null; ball blurred and mostly hidden behind leg/hand (borderline label)
+IMG_44_f000184,IMG_44,0,1,1,0,FP,0,0,labeled null; ball blurred and mostly hidden behind leg/hand (borderline label)
+IMG_44_f000320,IMG_44,1,1,1,1,FP+FN,1,1,"motion blur; label box wider than the blurred ball, prediction narrower (IoU < 0.5)"

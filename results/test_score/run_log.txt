@@ -1,0 +1,39 @@
+### FINE-TUNED  Tue Dec  1 19:46:26 PST 2026
+weights                     C:/Users/brian/Downloads/best.pt
+images                      349
+images_with_ball            346
+images_without_ball         3
+precision                   0.9856
+recall                      0.9913
+f1                          0.9885
+mean_iou_of_matches         0.9071
+ball_found_rate             0.9913
+false_alarm_rate_on_empty   0.6667
+tp                          343
+fp                          5
+fn                          3
+conf                        0.25
+iou_threshold               0.5
+imgsz                       1280
+exit code: 0
+------------------------------------------------------------
+### PRETRAINED  Tue Dec  1 19:52:42 PST 2026
+[yolo26m.pt download progress-bar lines removed; all result lines unchanged]
+weights                     yolo26m.pt
+images                      349
+images_with_ball            346
+images_without_ball         3
+precision                   0.9799
+recall                      0.9855
+f1                          0.9827
+mean_iou_of_matches         0.9113
+ball_found_rate             0.9855
+false_alarm_rate_on_empty   0.3333
+tp                          341
+fp                          7
+fn                          5
+conf                        0.25
+iou_threshold               0.5
+imgsz                       1280
+exit code: 0
+### DONE Tue Dec  1 19:59:26 PST 2026
