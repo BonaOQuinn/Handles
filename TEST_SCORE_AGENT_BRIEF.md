@@ -8,12 +8,42 @@ at every **REVIEW GATE**. Do not continue past a gate until the reviewer has sai
 
 | Item | Value |
 |---|---|
-| Fine-tuned weights (`best.pt`) | `<FILL IN: full path or Drive path of the chosen run>` |
+| Fine-tuned weights (`best.pt`) | Google Drive: `My Drive / handles / finetune / yolo26m_v1 / weights / best.pt` (in Colab: `/content/drive/MyDrive/handles/finetune/yolo26m_v1/weights/best.pt`). The reviewer must be given access to this file; download it to a local folder outside the repo if scoring locally. |
 | Roboflow workspace / project | `bona-o-quinn` / `ball-tracking-dataset` |
 | Dataset version that contains the 180 test images | `<FILL IN: version number, probably 2>` |
-| Run folder name of the chosen training run | `<FILL IN, e.g. yolo26m_v1>` |
+| Run folder name of the chosen training run | `yolo26m_v1` (50 epochs, trained on Roboflow dataset version 1: 750 train / 150 val images) |
 
 If any value is still a `<FILL IN>`, stop and ask the reviewer.
+
+## Getting the model file from Google Drive (do this first)
+
+The trained model lives in the project owner's Google Drive and has been **shared with the reviewer's
+Google account**. It appears in the reviewer's Drive under **Shared with me**, as a folder named
+`finetune` or `yolo26m_v1` (the owner may have shared either one). The reviewer connects **their own
+agent to Google Drive** so the agent can find and download it. Do this:
+
+1. **The reviewer connects Google Drive to their agent** (the agent app's connectors / integrations
+   settings), signing in with the **same Google account the folder was shared with**. The reviewer
+   completes the sign-in and any permission screens themselves. The agent must never ask for, receive or
+   store a password or token.
+2. **The agent searches Drive** for a folder named `yolo26m_v1` or `finetune` in the **Shared with me**
+   area (not My Drive), and lists the folder's contents. It should find `weights/best.pt`,
+   `results.csv` and `args.yaml`. If nothing is found, **stop**: tell the reviewer to open Drive in a
+   browser, check **Shared with me**, and ask the project owner to re-share. Do not search other
+   people's files or other folders.
+3. **Check it is the right model before downloading.** Read `args.yaml` and confirm it says
+   `model: yolo26m.pt`, `epochs: 50`, `imgsz: 1280`, and `name: yolo26m_v1`. Confirm `results.csv`
+   has 50 epochs. `best.pt` should be about **44 MB** (44,085,657 bytes). If anything differs, stop and
+   tell the reviewer.
+4. **Download only `best.pt`** to a folder **outside the git repo** (for example `~/models/yolo26m_v1/`).
+   Record the file size and its SHA-256 checksum (`certutil -hashfile best.pt SHA256` on Windows) in
+   `results/test_score/SETTINGS.md` later (Step 3).
+5. **Read-only.** Do not edit, move, rename, delete or re-share anything in Drive. If the agent's Drive
+   connection cannot download a binary file, the reviewer downloads `best.pt` manually from the Drive
+   website (right-click, Download) and tells the agent where it is.
+
+The agent then uses the **local path of the downloaded `best.pt`** wherever this brief says
+`<BEST_PT_PATH>`.
 
 ## What we are trying to do, in plain words
 
