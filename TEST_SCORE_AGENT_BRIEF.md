@@ -10,7 +10,7 @@ at every **REVIEW GATE**. Do not continue past a gate until the reviewer has sai
 |---|---|
 | Fine-tuned weights (`best.pt`) | Google Drive: `My Drive / handles / finetune / yolo26m_v1 / weights / best.pt` (in Colab: `/content/drive/MyDrive/handles/finetune/yolo26m_v1/weights/best.pt`). The reviewer must be given access to this file; download it to a local folder outside the repo if scoring locally. |
 | Roboflow workspace / project | `bona-o-quinn` / `ball-tracking-dataset` |
-| Dataset version that contains the 180 test images | `<FILL IN: version number, probably 2>` |
+| Dataset version that contains the 349 test images | `2` (Roboflow dataset version 2; use `.version(2)`) |
 | Run folder name of the chosen training run | `yolo26m_v1` (50 epochs, trained on Roboflow dataset version 1: 750 train / 150 val images) |
 
 If any value is still a `<FILL IN>`, stop and ask the reviewer.
@@ -48,7 +48,7 @@ The agent then uses the **local path of the downloaded `best.pt`** wherever this
 ## What we are trying to do, in plain words
 
 We trained a model (YOLO26-medium, fine-tuned) to find a basketball in an image. We want to know how
-good it really is. To find out fairly we show it **180 images it has never seen**, whose ball boxes were
+good it really is. To find out fairly we show it **349 images it has never seen**, whose ball boxes were
 **drawn by hand by people**, and we compare the model's boxes with the hand-drawn ones. This is the
 **test score**. We also score the original, non-fine-tuned model in exactly the same way, so we can say
 whether fine-tuning helped.
@@ -89,8 +89,8 @@ whether fine-tuning helped.
 Ask the reviewer to confirm each of these in writing before you do anything else:
 
 - [ ] The test labels are **finished and frozen** (nobody is still drawing or editing them).
-- [ ] The agreement check on the 30 IMG_39 test images has been done (or the project owner has said it is skipped).
-- [ ] The Roboflow dataset version above includes the 180 test images.
+- [ ] The agreement check on the 30 test images the project owner picked has been done (or the project owner has said it is skipped).
+- [ ] The Roboflow dataset version above includes the 349 test images.
 - [ ] The weights path above is the run the project owner chose.
 - [ ] `eval_detector.py` is in the repo (`git pull` first). If it is missing, stop and tell the reviewer.
 
@@ -109,15 +109,17 @@ Ask the reviewer to confirm each of these in writing before you do anything else
 
 Write a short script `results/test_score/check_data.py` and run it. It must print:
 
-1. Number of images in `test/images`. **Expected: 180.**
+1. Number of images in `test/images`. **Expected: 349.**
 2. Number of label files in `test/labels`, and number of images **without** a label file. (Images with
    no label file are treated as "no ball in view". Compare this number with how many images the labelers
    marked as null in Roboflow. If it is very different, something is wrong.)
 3. For every label file: every line has 5 numbers, class id is 0, all coordinates are between 0 and 1,
    and there is at most 1 box per image. List any file that breaks a rule.
-4. Images per video (the part of the filename before `_f`). **Expected: 6 videos (IMG_39 to IMG_44), 30 each.**
+4. Images per video (the part of the filename before `_f`). **Expected: 6 videos (IMG_39 to IMG_44) with
+   IMG_39: 69, IMG_40: 48, IMG_41: 60, IMG_42: 54, IMG_43: 44, IMG_44: 74 (total 349).**
 5. **Leakage check:** the set of test file names must not overlap with `train` or `valid` file names.
-   Expected overlap: 0.
+   Roboflow adds `.rf.<hash>` to exported file names, so strip everything from `.rf.` onward before
+   comparing. Expected overlap: 0.
 
 **STOP. Show the reviewer the printed output. Do not continue until they say the numbers look right.**
 If a number is not what is expected, say so plainly; do not explain it away.
@@ -171,14 +173,14 @@ at them with the reviewer; do not guess from the numbers alone.
 
 Create `results/test_score/REPORT.md` with these sections, in plain language a student can follow:
 
-1. **What was tested** (model, data, 180 images from 6 videos, settings).
+1. **What was tested** (model, data, 349 images from 6 videos, settings).
 2. **Results table**: precision, recall, F1, mean IoU of matches, ball-found rate, false-alarm rate, for
    the pretrained and the fine-tuned model, side by side.
 3. **Per-video table.**
 4. **What the numbers mean**, in two or three sentences. Say clearly whether fine-tuning helped, hurt or
-   made no clear difference. Differences of a point or two on 180 images are **noise**; say so.
+   made no clear difference. Differences of a point or two on 349 images are **noise**; say so.
 5. **Where it fails**, with a few example file names.
-6. **Limits and cautions**: only 6 videos and 180 images; images in one video are similar to each
+6. **Limits and cautions**: only 6 videos and 349 images; images in one video are similar to each
    other; the scores measure image-level detection, **not** tracking quality; settings were fixed in
    advance and the test was run once (or: list every rerun and why).
 7. **Anything surprising or unresolved.**
