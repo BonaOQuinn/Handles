@@ -4,3 +4,10 @@ pre_train_videos/
 *.mp4
 frames/
 runs/
+*.log
+models/
+results/ball_finetuned/
+results/**/*_ball.csv
+results/**/*_pose.csv
+results/**/*_merged.csv
+results/test_score/examples/

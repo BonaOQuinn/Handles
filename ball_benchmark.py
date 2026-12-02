@@ -42,12 +42,14 @@ def process_video(model, video, args, out_dir):
     height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     cap.release()
 
-    writer = cv2.VideoWriter(
-        str(out_dir / f"{video.stem}_annotated.mp4"),
-        cv2.VideoWriter_fourcc(*"mp4v"),
-        fps / args.stride,
-        (width, height),
-    )
+    writer = None
+    if not args.no_video:
+        writer = cv2.VideoWriter(
+            str(out_dir / f"{video.stem}_annotated.mp4"),
+            cv2.VideoWriter_fourcc(*"mp4v"),
+            fps / args.stride,
+            (width, height),
+        )
 
     rows = []
     frames_total = 0
@@ -60,7 +62,7 @@ def process_video(model, video, args, out_dir):
         stream=True,
         persist=True,
         tracker=args.tracker,
-        classes=[SPORTS_BALL],
+        classes=[args.class_id],
         imgsz=args.imgsz,
         conf=args.conf,
         device=args.device,
@@ -71,7 +73,8 @@ def process_video(model, video, args, out_dir):
     for i, r in enumerate(results):
         frame_idx = i * args.stride  # index in the original video
         frames_total += 1
-        writer.write(r.plot())  # draws boxes, track IDs and confidences
+        if writer is not None:
+            writer.write(r.plot())  # draws boxes, track IDs and confidences
 
         boxes = r.boxes
         if boxes is not None and len(boxes) > 0:
@@ -89,7 +92,8 @@ def process_video(model, video, args, out_dir):
             gap += 1
             longest_gap = max(longest_gap, gap)
 
-    writer.release()
+    if writer is not None:
+        writer.release()
 
     with open(out_dir / f"{video.stem}_detections.csv", "w", newline="") as f:
         w = csv.writer(f)
@@ -114,6 +118,10 @@ def main():
     ap.add_argument("--imgsz", type=int, default=1280, help="inference size; larger helps small balls")
     ap.add_argument("--conf", type=float, default=0.15, help="low on purpose, to see misses vs false hits")
     ap.add_argument("--tracker", default="bytetrack.yaml")
+    ap.add_argument("--no-video", action="store_true",
+                    help="skip the annotated video (much less memory and time; the CSVs are still written)")
+    ap.add_argument("--class-id", type=int, default=None,
+                    help="ball class index (default: 0 for a one-class fine-tuned model, else 32 = COCO sports ball)")
     ap.add_argument("--stride", type=int, default=1, help="process every Nth frame (CPU speed-up)")
     ap.add_argument("--device", default=None, help="e.g. cpu, 0 (default: auto)")
     ap.add_argument("--out", default="runs/ball_benchmark", help="output root")
@@ -129,6 +137,9 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     model = YOLO(args.model)
+    if args.class_id is None:
+        args.class_id = 0 if len(model.names) == 1 else SPORTS_BALL
+    print(f"model classes: {len(model.names)} | tracking class id {args.class_id} ({model.names.get(args.class_id)})")
     summary = []
     for v in videos:
         print(f"[{len(summary) + 1}/{len(videos)}] {v}")
