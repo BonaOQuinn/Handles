@@ -9,4 +9,4 @@
 - Scoring flags: `--conf 0.25 --iou 0.5 --imgsz 1280`
 - `eval_detector.py` last commit: `bf0699b` (unmodified, no local changes)
 - Hardware: CPU only (no GPU)
-- Gate 0 confirmed by the reviewer: test labels finished and frozen; IMG_39 agreement check done; chosen run confirmed.
+- Gate 0: test labels confirmed finished and frozen; chosen run confirmed. The IMG_39 agreement check was **not** done (corrected after scoring; an earlier version of this line said it was).

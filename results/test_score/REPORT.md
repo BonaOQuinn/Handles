@@ -46,7 +46,7 @@ These groups come from looking at the pictures. They are small groups of one or 
 - Only 6 videos and 349 images, and neighbouring frames in one video are similar to each other, so the images are not independent.
 - The test set has **349 images, not the planned 180**. Counts per video are uneven (44 to 74).
 - Only **3 images have no ball**, so the false-alarm rate rests on 3 images and says very little. Two of the fine-tuned model's false boxes are on borderline-null frames.
-- The agreement check between two labelers covered only 30 IMG_39 images; the rest of the labels were drawn by one labeler. It was reported as done.
+- No agreement check between two labelers was done. The test labels were not independently verified, so labeling consistency is unmeasured. An earlier version of this report said the check had been done, which was incorrect.
 - The scores measure image-level detection, **not tracking quality**.
 - The pretrained model scored almost as well as the fine-tuned one, which usually means the test frames are easy (a large, clear ball in simple scenes). The test therefore says little about harder footage.
 - No leakage was found: no test frame appears in train or valid, by frame name or by identical image bytes. I cannot verify from outside Colab what the original training run saw; the checkpoint records version 1 (which has no test split).
