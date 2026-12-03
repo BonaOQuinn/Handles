@@ -1,0 +1,17 @@
+{
+  "weights": "yolo26m_v1_best.pt",
+  "split": "valid",
+  "images": 150,
+  "imgsz": 640,
+  "mAP50": 0.9801,
+  "mAP50_95": 0.8863,
+  "precision": 0.9932,
+  "recall": 0.9799,
+  "f1": 0.9865,
+  "mean_iou": 0.936,
+  "tp": 146,
+  "fp": 1,
+  "fn": 3,
+  "op_conf": 0.25,
+  "min_conf": 0.001
+}
