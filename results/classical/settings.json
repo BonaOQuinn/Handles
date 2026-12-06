@@ -1,0 +1,12 @@
+{
+  "work_size": 960,
+  "blur": 5,
+  "h_lo": 3,
+  "h_hi": 14,
+  "s_min": 110,
+  "v_min": 40,
+  "kernel": 7,
+  "min_area": 0.002,
+  "max_area": 0.2,
+  "min_circ": 0.45
+}
