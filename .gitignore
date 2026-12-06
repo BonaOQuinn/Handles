@@ -13,3 +13,4 @@ results/**/*_merged.csv
 results/test_score/examples/
 finetune_cells (1).ipynb
 test_set_instructions.pdf
+results/classical/examples/
