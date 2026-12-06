@@ -1,9 +1,10 @@
-# Dependencies for the frame-marking and sampling scripts:
-#   frame_picker.py, sample_frames.py, select_subset.py
+ultralytics>=8.4
 opencv-python>=4.8
+numpy
+lap          # used by ByteTrack in ball_benchmark.py
 
-# Optional: only needed to run the model scripts (ball_benchmark.py, label pre-filling).
-# These pull in PyTorch, so skip them if you are only marking frames.
-# ultralytics
-# lap
-# mediapipe   # only for main.py (pose webcam demo)
+# Only for the webcam pose demo (main.py):
+# mediapipe
+
+# Only marking and sampling frames (no model)? Installing opencv-python alone is enough for
+# frame_picker.py, sample_frames.py and select_subset.py.
